@@ -1,0 +1,24 @@
+{
+  "name": "clinique-dentaire-sourire",
+  "version": "1.0.0",
+  "description": "Site web moderne et responsive pour Clinique Dentaire Sourire à Tunis, avec assistant virtuel Google Gemini sur Netlify.",
+  "main": "index.html",
+  "scripts": {
+    "start": "netlify dev",
+    "test": "node test-chatbot.js"
+  },
+  "keywords": [
+    "dental-clinic",
+    "chatbot",
+    "google-gemini",
+    "gemini-flash",
+    "netlify-functions",
+    "multilingual",
+    "tunisia"
+  ],
+  "author": "Clinique Dentaire Sourire",
+  "license": "MIT",
+  "devDependencies": {
+    "netlify-cli": "^17.38.0"
+  }
+}

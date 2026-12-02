@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nos Services & Tarifs | Clinique Dentaire Sourire Tunis</title>
+  <meta name="description" content="Découvrez tous les soins de la Clinique Dentaire Sourire : implants, orthodontie, blanchiment, soins enfants et urgences. Tarifs transparents en Dinars Tunisiens (TND).">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__brand" aria-label="Clinique Dentaire Sourire">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.69 2 6 4.69 6 8c0 2.22.86 4.15 2 6.5C9.17 16.85 10 19.5 10 22h4c0-2.5.83-5.15 2-7.5 1.14-2.35 2-4.28 2-6.5 0-3.31-2.69-6-6-6zm0 3c1.66 0 3 1.34 3 3 0 1.25-.5 2.5-1.15 3.82-.48.97-.97 1.95-1.35 3.03-.38-1.08-.87-2.06-1.35-3.03C10.5 10.5 10 9.25 10 8c0-1.66 1.34-3 3-3z"/></svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="nav.brand">Clinique Dentaire Sourire</span>
+          <span class="brand-subtitle" data-i18n="nav.tagline">Tunis, Tunisie</span>
+        </div>
+      </a>
+
+      <nav class="navbar__menu" id="navMenu">
+        <a href="index.html" class="nav-link" data-i18n="nav.home">Accueil</a>
+        <a href="services.html" class="nav-link active" data-i18n="nav.services">Services</a>
+        <a href="doctors.html" class="nav-link" data-i18n="nav.doctors">Praticiens</a>
+        <a href="about.html" class="nav-link" data-i18n="nav.about">À Propos</a>
+        <a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact & RDV</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <div class="lang-selector">
+          <button type="button" class="lang-select-btn" id="langSelectBtn" aria-label="Choisir la langue">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <span id="currentLangText">FR</span>
+            <svg viewBox="0 0 24 24" style="width:10px;height:10px;"><path d="M7 10l5 5 5-5z"/></svg>
+          </button>
+          <div class="lang-dropdown" id="langDropdown">
+            <button type="button" class="lang-option active" data-lang="fr">🇫🇷 Français</button>
+            <button type="button" class="lang-option" data-lang="en">🇬🇧 English</button>
+            <button type="button" class="lang-option" data-lang="ar">🇹🇳 العربية</button>
+          </div>
+        </div>
+
+        <a href="contact.html" class="btn btn-cta btn-sm" data-i18n="nav.book_now">Prendre RDV</a>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge" data-i18n="services.badge">Nos Soins</span>
+        <h1 data-i18n="services.preview_title">Nos Soins & Spécialités</h1>
+        <p class="section-subtitle" data-i18n="services.preview_subtitle">
+          De la prévention quotidienne aux reconstructions esthétiques et implantaires complexes.
+        </p>
+      </div>
+
+      <!-- 6 Service Cards Grid -->
+      <div class="services-grid">
+        <!-- 1: Dentisterie Générale & Détartrage -->
+        <div class="service-card">
+          <div class="service-card__image">
+            <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80" alt="Dentisterie Générale" loading="lazy">
+          </div>
+          <div class="service-card__body">
+            <div class="service-card__icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.69 2 6 4.69 6 8c0 2.22.86 4.15 2 6.5C9.17 16.85 10 19.5 10 22h4c0-2.5.83-5.15 2-7.5 1.14-2.35 2-4.28 2-6.5 0-3.31-2.69-6-6-6z"/></svg>
+            </div>
+            <h2 class="service-card__title" data-i18n="service.general.title">Dentisterie Générale & Détartrage</h2>
+            <p class="service-card__desc" data-i18n="service.general.desc">
+              Bilan complet, détartrage ultrasonique, traitement des caries et soins des gencives pour une bouche saine.
+            </p>
+            <div class="service-card__footer">
+              <div class="service-price">
+                <span class="service-price__label" data-i18n="services.from">À partir de</span>
+                <span class="service-price__amount">80 <span data-i18n="services.currency">TND</span></span>
+              </div>
+              <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="nav.book_now">Prendre RDV</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2: Blanchiment Dentaire Professionnel -->
+        <div class="service-card">
+          <div class="service-card__image">
+            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="Blanchiment Dentaire" loading="lazy">
+          </div>
+          <div class="service-card__body">
+            <div class="service-card__icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2h7.6l-6 4.8 2.3 7.2-6.3-4.6-6.3 4.6 2.3-7.2-6-4.8h7.6z"/></svg>
+            </div>
+            <h2 class="service-card__title" data-i18n="service.whitening.title">Blanchiment Dentaire Professionnel</h2>
+            <p class="service-card__desc" data-i18n="service.whitening.desc">
+              Éclaircissement au fauteuil avec lampe LED médicale. Gagnez jusqu'à 6 teintes en une seule séance sécurisée.
+            </p>
+            <div class="service-card__footer">
+              <div class="service-price">
+                <span class="service-price__label" data-i18n="services.from">À partir de</span>
+                <span class="service-price__amount">350 <span data-i18n="services.currency">TND</span></span>
+              </div>
+              <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="nav.book_now">Prendre RDV</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3: Orthodontie & Aligneurs Invisibles -->
+        <div class="service-card">
+          <div class="service-card__image">
+            <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=700&q=80" alt="Orthodontie et Aligneurs" loading="lazy">
+          </div>
+          <div class="service-card__body">
+            <div class="service-card__icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            </div>
+            <h2 class="service-card__title" data-i18n="service.ortho.title">Orthodontie & Aligneurs Invisibles</h2>
+            <p class="service-card__desc" data-i18n="service.ortho.desc">
+              Correction de l'alignement dentaire pour enfants et adultes. Aligneurs invisibles amovibles ou bagues céramiques.
+            </p>
+            <div class="service-card__footer">
+              <div class="service-price">
+                <span class="service-price__label" data-i18n="services.from">À partir de</span>
+                <span class="service-price__amount">1 800 <span data-i18n="services.currency">TND</span></span>
+              </div>
+              <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="nav.book_now">Prendre RDV</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4: Implants Dentaires & Prothèses -->
+        <div class="service-card">
+          <div class="service-card__image">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80" alt="Implants Dentaires" loading="lazy">
+          </div>
+          <div class="service-card__body">
+            <div class="service-card__icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.69 2 6 4.69 6 8c0 2.22.86 4.15 2 6.5C9.17 16.85 10 19.5 10 22h4c0-2.5.83-5.15 2-7.5 1.14-2.35 2-4.28 2-6.5 0-3.31-2.69-6-6-6z"/></svg>
+            </div>
+            <h2 class="service-card__title" data-i18n="service.implants.title">Implants Dentaires & Prothèses</h2>
+            <p class="service-card__desc" data-i18n="service.implants.desc">
+              Remplacement durable et naturel de dents manquantes avec implants en titane biocompatible et couronnes zircone.
+            </p>
+            <div class="service-card__footer">
+              <div class="service-price">
+                <span class="service-price__label" data-i18n="services.from">À partir de</span>
+                <span class="service-price__amount">1 200 <span data-i18n="services.currency">TND</span></span>
+              </div>
+              <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="nav.book_now">Prendre RDV</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5: Pédodontie (Soins Enfants) -->
+        <div class="service-card">
+          <div class="service-card__image">
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="Pédodontie Enfants" loading="lazy">
+          </div>
+          <div class="service-card__body">
+            <div class="service-card__icon-badge">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <h2 class="service-card__title" data-i18n="service.pediatric.title">Pédodontie (Soins Enfants)</h2>
+            <p class="service-card__desc" data-i18n="service.pediatric.desc">
+              Approche ludique et bienveillante pour les plus jeunes. Scellement des sillons, prévention et apprentissage du brossage.
+            </p>
+            <div class="service-card__footer">
+              <div class="service-price">
+                <span class="service-price__label" data-i18n="services.from">À partir de</span>
+                <span class="service-price__amount">60 <span data-i18n="services.currency">TND</span></span>
+              </div>
+              <a href="contact.html" class="btn btn-primary btn-sm" data-i18n="nav.book_now">Prendre RDV</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6: Urgences Dentaires -->
+        <div class="service-card">
+          <div class="service-card__image">
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=700&q=80" alt="Urgences Dentaires" loading="lazy">
+          </div>
+          <div class="service-card__body">
+            <div class="service-card__icon-badge" style="background:#FFF1F2; color:#E11D48;">
+              <svg viewBox="0 0 24 24"><path d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.05.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.01-4.09l-2.45-1.45C16.27 18.06 14.28 19 12 19z"/></svg>
+            </div>
+            <h2 class="service-card__title" data-i18n="service.emergency.title">Urgences Dentaires</h2>
+            <p class="service-card__desc" data-i18n="service.emergency.desc">
+              Prise en charge prioritaire pour rage de dent, abcès, traumatisme ou dent fracturée le jour même.
+            </p>
+            <div class="service-card__footer">
+              <div class="service-price">
+                <span class="service-price__label" data-i18n="services.from">À partir de</span>
+                <span class="service-price__amount">90 <span data-i18n="services.currency">TND</span></span>
+              </div>
+              <a href="contact.html" class="btn btn-cta btn-sm" data-i18n="services.emergency_btn">Urgence RDV</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency Help Box -->
+      <div style="margin-top:60px;">
+        <div class="emergency-alert-box">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+          <div>
+            <h4 data-i18n="info.emergency_box_title">Urgence Dentaire Immédiate ?</h4>
+            <p data-i18n="info.emergency_box_desc">
+              En cas de douleur violente, choc ou gonflement soudain, appelez notre ligne prioritaire au +216 98 123 456 ou le SAMU au 190.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="footer__brand">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.69 2 6 4.69 6 8c0 2.22.86 4.15 2 6.5C9.17 16.85 10 19.5 10 22h4c0-2.5.83-5.15 2-7.5 1.14-2.35 2-4.28 2-6.5 0-3.31-2.69-6-6-6z"/></svg>
+            </div>
+            <div class="brand-text">
+              <span class="brand-title" data-i18n="nav.brand">Clinique Dentaire Sourire</span>
+              <span class="brand-subtitle" data-i18n="nav.tagline">Tunis, Tunisie</span>
+            </div>
+          </a>
+          <p class="footer__desc" data-i18n="footer.desc">
+            Clinique dentaire pluridisciplinaire d'excellence à Tunis. Soins préventifs, esthétiques et chirurgicaux pour un sourire rayonnant de santé.
+          </p>
+          <div class="footer__socials">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+            <a href="https://wa.me/21698123456" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.301-.15-1.78-.878-2.056-.978-.276-.101-.477-.15-.678.15-.2.301-.778.978-.954 1.179-.175.2-.351.226-.652.075-.301-.15-1.272-.469-2.423-1.496-.897-.799-1.503-1.787-1.68-2.088-.175-.301-.019-.464.131-.614.136-.135.301-.351.452-.527.15-.175.2-.301.3-.502.101-.2.05-.376-.025-.526-.075-.15-.678-1.631-.93-2.235-.244-.589-.493-.509-.678-.518-.175-.008-.376-.01-.577-.01s-.527.075-.803.376c-.276.301-1.054 1.029-1.054 2.509s1.079 2.91 1.229 3.111c.15.201 2.122 3.24 5.141 4.544.718.31 1.278.496 1.716.635.722.23 1.38.197 1.899.12.578-.087 1.78-.727 2.031-1.43.251-.703.251-1.306.176-1.43-.076-.124-.276-.2-.577-.35zM12 2C6.477 2 2 6.477 2 12c0 1.892.525 3.662 1.438 5.176L2 22l4.981-1.396A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title" data-i18n="footer.quick_links">Navigation Rapide</h4>
+          <ul class="footer__links">
+            <li><a href="index.html" data-i18n="nav.home">Accueil</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Nos Services</a></li>
+            <li><a href="doctors.html" data-i18n="nav.doctors">Nos Praticiens</a></li>
+            <li><a href="about.html" data-i18n="nav.about">À Propos de la Clinique</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact & Rendez-vous</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title" data-i18n="footer.specialties">Spécialités</h4>
+          <ul class="footer__links">
+            <li><a href="services.html" data-i18n="service.implants.title">Implants Dentaires</a></li>
+            <li><a href="services.html" data-i18n="service.ortho.title">Orthodontie & Aligneurs</a></li>
+            <li><a href="services.html" data-i18n="service.whitening.title">Blanchiment Dentaire</a></li>
+            <li><a href="services.html" data-i18n="service.pediatric.title">Soins Enfants</a></li>
+            <li><a href="services.html" data-i18n="service.emergency.title">Urgences Dentaires</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__col-title" data-i18n="info.hours_title">Horaires</h4>
+          <p style="color:#CBD5E1; font-size:0.88rem; margin-bottom:6px;" data-i18n="info.hours_mon_fri">Lundi - Vendredi : 08:00 - 18:00</p>
+          <p style="color:#CBD5E1; font-size:0.88rem; margin-bottom:6px;" data-i18n="info.hours_sat">Samedi : 08:00 - 13:00</p>
+          <p style="color:#CBD5E1; font-size:0.88rem; margin-bottom:18px;" data-i18n="info.hours_sun">Dimanche : Fermé</p>
+          <div class="footer__disclaimer" data-i18n="footer.disclaimer">
+            Ce site web fournit des informations générales à titre indicatif et ne remplace en aucun cas une consultation médicale auprès d'un praticien qualifié.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p data-i18n="footer.rights">© 2026 Clinique Dentaire Sourire. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/translations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/chatbot.js"></script>
+</body>
+</html>
+

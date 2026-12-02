@@ -1,0 +1,33 @@
+# ==============================================================================
+# Netlify Configuration File
+# Clinique Dentaire Sourire
+# ==============================================================================
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# Environment Variables defaults (Override with your secret GEMINI_API_KEY in Netlify UI)
+[build.environment]
+  NODE_VERSION = "20"
+  GEMINI_MODEL = "gemini-2.5-flash"
+
+# Security and caching headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets (revalidate daily so style/script updates take effect cleanly)
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, must-revalidate"
