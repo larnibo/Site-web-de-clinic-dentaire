@@ -3,9 +3,8 @@
 Clinique Dentaire Sourire - Local Development Server
 Simulates Netlify Dev environment locally for testing:
 1. Serves static files (HTML, CSS, JS)
-2. Handles /api/chat (calls Google Gemini REST API or runs smart local mock)
-3. Handles /api/appointment (logs booking and returns success)
-   (the old /.netlify/functions/* paths still work too)
+2. Handles /.netlify/functions/chat (calls Google Gemini REST API or runs smart local mock)
+3. Handles /.netlify/functions/appointment (logs booking and returns success)
 """
 
 import http.server
@@ -183,7 +182,7 @@ class NetlifyDevHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def read_server_system_prompt():
-    chat_js_path = os.path.join(DIRECTORY, 'api', '_lib', 'chat-core.js')
+    chat_js_path = os.path.join(DIRECTORY, 'netlify', 'functions', 'chat.js')
     if os.path.exists(chat_js_path):
         with open(chat_js_path, 'r', encoding='utf-8') as f:
             content = f.read()
@@ -339,8 +338,8 @@ if __name__ == '__main__':
     print(f"- http://localhost:{PORT}/doctors.html (Praticiens)")
     print(f"- http://localhost:{PORT}/about.html (À Propos)")
     print(f"- http://localhost:{PORT}/contact.html (Contact & RDV)")
-    print(f"- http://localhost:{PORT}/api/chat (Google Gemini AI)")
-    print(f"- http://localhost:{PORT}/api/appointment (Prise de RDV)")
+    print(f"- http://localhost:{PORT}/.netlify/functions/chat (Google Gemini AI)")
+    print(f"- http://localhost:{PORT}/.netlify/functions/appointment (Prise de RDV)")
     print("=" * 60)
     
     class ReusableTCPServer(socketserver.TCPServer):

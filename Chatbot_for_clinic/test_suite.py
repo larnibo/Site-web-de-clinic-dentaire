@@ -37,10 +37,10 @@ def run_tests():
     # -------------------------------------------------------------------------
     print("\n[TEST 1] Vérification de la sécurité et des fichiers...")
     
-    # .env is optional locally (secrets live in Vercel/Netlify); the template must exist
-    env_example = os.path.join(DIRECTORY, '.env.example')
-    assert os.path.exists(env_example), "Le fichier .env.example est manquant !"
-    print("  ✅ Modèle .env.example présent" + (" (+ .env local)" if os.path.exists(os.path.join(DIRECTORY, '.env')) else ""))
+    # Check .env exists
+    env_file = os.path.join(DIRECTORY, '.env')
+    assert os.path.exists(env_file), "Le fichier .env est manquant !"
+    print("  ✅ Fichier .env présent")
 
     # Check .gitignore ignores .env and node_modules
     gitignore_file = os.path.join(DIRECTORY, '.gitignore')

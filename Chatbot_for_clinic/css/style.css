@@ -327,7 +327,6 @@ ul {
   color: var(--color-navy-light);
   padding: 8px 0;
   position: relative;
-  white-space: nowrap;
   transition: color var(--transition-fast);
 }
 
@@ -1498,12 +1497,6 @@ textarea.form-control {
   gap: 6px;
 }
 
-.chat-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
 .chat-close-btn {
   background: transparent;
   color: rgba(255, 255, 255, 0.8);
@@ -1883,8 +1876,11 @@ html[dir="rtl"] .icon-arrow {
   }
 }
 
-/* Hamburger menu from tablet size down: the 5 links + language + CTA don't fit on one line below ~1080px */
-@media (max-width: 1080px) {
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+
   /* Mobile Navigation Menu */
   .nav-toggle {
     display: flex;
@@ -1918,12 +1914,6 @@ html[dir="rtl"] .icon-arrow {
 
   .navbar__actions .btn-sm {
     display: none;
-  }
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 60px 0;
   }
 
   /* Hero */
