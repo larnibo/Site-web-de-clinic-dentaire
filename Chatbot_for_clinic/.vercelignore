@@ -1,0 +1,9 @@
+# Dev-only files: not needed (and not served) on Vercel
+server.py
+test_suite.py
+test-chatbot.js
+netlify/
+netlify.toml
+__pycache__/
+.env
+.env.*

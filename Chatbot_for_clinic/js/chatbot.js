@@ -57,9 +57,14 @@
               </div>
             </div>
           </div>
-          <button id="chatCloseBtn" class="chat-close-btn" aria-label="Fermer" title="Fermer">
-            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-          </button>
+          <div class="chat-header__actions">
+            <button id="chatResetBtn" type="button" class="chat-close-btn" aria-label="Nouvelle conversation" title="Nouvelle conversation">
+              <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0 0 12 4C7.58 4 4 7.58 4 12s3.58 8 8 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0 1 12 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            </button>
+            <button id="chatCloseBtn" type="button" class="chat-close-btn" aria-label="Fermer" title="Fermer">
+              <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+          </div>
         </div>
 
         <!-- Chat Messages Body -->
@@ -110,6 +115,7 @@
     if (window.getTranslation) {
       const bubbleBtn = document.getElementById('chatBubbleBtn');
       const closeBtn = document.getElementById('chatCloseBtn');
+      const resetBtn = document.getElementById('chatResetBtn');
       const sendBtn = document.getElementById('chatSendBtn');
 
       if (bubbleBtn) {
@@ -121,6 +127,11 @@
         const closeLabel = window.getTranslation('chat.close', lang);
         closeBtn.setAttribute('aria-label', closeLabel);
         closeBtn.setAttribute('title', closeLabel);
+      }
+      if (resetBtn) {
+        const resetLabel = window.getTranslation('chat.reset', lang);
+        resetBtn.setAttribute('aria-label', resetLabel);
+        resetBtn.setAttribute('title', resetLabel);
       }
       if (sendBtn) {
         sendBtn.setAttribute('aria-label', window.getTranslation('chat.send', lang));
@@ -413,7 +424,7 @@
           text: m.text
         }));
 
-      const response = await fetch('/.netlify/functions/chat', {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -424,7 +435,7 @@
 
       const data = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
+      if (!response.ok && !data.reply) {
         throw new Error(data.error || 'Server error');
       }
 
@@ -553,7 +564,7 @@
 
   async function sendBookingToBackend(bookingData) {
     try {
-      const response = await fetch('/.netlify/functions/appointment', {
+      const response = await fetch('/api/appointment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -618,6 +629,18 @@
         scrollToBottom();
         if (input) setTimeout(() => input.focus(), 150);
       }
+    }
+
+    const resetBtn = document.getElementById('chatResetBtn');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        if (isWaitingForResponse) return;
+        chatHistory = [];
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+        loadHistory();
+        renderMessages();
+        if (input) input.focus();
+      });
     }
 
     if (bubbleBtn) bubbleBtn.addEventListener('click', toggleChat);
