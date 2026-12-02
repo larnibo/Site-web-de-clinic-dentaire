@@ -2,7 +2,7 @@
 
 > **Bienvenue !** Ce projet est un site web complet, moderne et responsive pour la **Clinique Dentaire Sourire** (située aux Berges du Lac 1 à Tunis), avec un assistant virtuel intelligent propulsé par **Google Gemini (gemini-2.5-flash)** via l'API Google AI Studio.
 >
-> 🚀 Déployable gratuitement sur **Netlify**.
+> 🚀 Déployable gratuitement sur **Vercel** ou **Netlify** (même code, mêmes URLs `/api/chat` et `/api/appointment`).
 
 ---
 
@@ -11,7 +11,7 @@
 2. [Structure des Fichiers](#-structure-des-fichiers)
 3. [Obtenir une Clé API Google Gemini Gratuite](#-obtenir-une-clé-api-google-gemini-gratuite)
 4. [Tester en Local (Guide Débutant)](#-tester-en-local-guide-débutant)
-5. [Déploiement Gratuit sur Netlify](#-déploiement-gratuit-sur-netlify)
+5. [Déploiement sur Vercel](#-déploiement-sur-vercel) · [ou sur Netlify](#-déploiement-gratuit-sur-netlify)
 6. [Sécurité, Confidentialité & Données Médicales](#-sécurité-confidentialité--données-médicales)
 7. [Personnaliser le Site (Tarifs, Horaires, Textes)](#-personnaliser-le-site)
 8. [Tests & Scénarios Validés](#-tests--scénarios-validés)
@@ -26,7 +26,7 @@
   - 100% Mobile-first : affichage adapté sur smartphones, tablettes et ordinateurs.
 - **Trilingue & Support RTL :**
   - **Français** (par défaut), **Anglais**, et **Arabe** avec bascule automatique de droite à gauche (`dir="rtl"`).
-  - Toutes les traductions réunies dans un seul fichier : [`js/translations.js`](file:///c:/Users/USER/Chatbot_for_clinic/js/translations.js).
+  - Toutes les traductions réunies dans un seul fichier : [`js/translations.js`](js/translations.js).
 - **5 Pages Réactives :**
   1. `index.html` : Accueil (Hero, Aperçu des soins, 4 Avantages, Compteurs, Avis, CTA).
   2. `services.html` : 6 prestations détaillées avec tarifs en Dinars Tunisiens (TND).
@@ -61,14 +61,17 @@ Chatbot_for_clinic/
 │   ├── main.js                  # Logique du site (langue, menu mobile, formulaires)
 │   └── chatbot.js               # Widget flottant interactif
 │
+├── api/                         # Backend serverless (Vercel) — URLs /api/chat et /api/appointment
+│   ├── chat.js                  # POST : chatbot Gemini · GET : test de la clé
+│   ├── appointment.js           # Enregistrement / transmission des RDV
+│   └── _lib/                    # Logique partagée Vercel + Netlify (prompt, appels Gemini, RDV)
 ├── netlify/
-│   └── functions/
-│       ├── chat.js              # Backend Serverless : Appel à l'API Google Gemini
-│       └── appointment.js       # Backend Serverless : Enregistrement des RDV
+│   └── functions/               # Mêmes fonctions pour Netlify (réutilisent api/_lib)
 │
-├── .env                         # Vos clés secrètes locales (JAMAIS envoyé sur GitHub)
-├── .gitignore                   # Protège .env et node_modules
-├── netlify.toml                 # Fichier de configuration de déploiement Netlify
+├── .env.example                 # Modèle des variables (copier en .env en local, JAMAIS commiter .env)
+├── .gitignore                   # Protège .env, node_modules, __pycache__
+├── vercel.json / .vercelignore  # Configuration Vercel
+├── netlify.toml                 # Configuration Netlify (redirige /api/* vers les fonctions)
 ├── package.json                 # Dépendances Node.js
 ├── server.py                    # Serveur local instantané (sans installation)
 └── test_suite.py                # Suite de tests automatisés (10 scénarios)
@@ -91,14 +94,14 @@ Google propose un accès gratuit à l'API Gemini via **Google AI Studio** :
 ## 💻 Tester en Local (Guide Débutant)
 
 ### Étape 1 : Configurer votre fichier `.env`
-Ouvrez le fichier [`.env`](file:///c:/Users/USER/Chatbot_for_clinic/.env) à la racine du projet et remplacez `your_key_here` par votre vraie clé :
+Copiez `.env.example` en `.env` (dans `Chatbot_for_clinic/`) et remplacez `your_key_here` par votre vraie clé :
 
 ```text
 GEMINI_API_KEY=AIzaSyVotreCleIci
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-> 🔒 **Règle d'or :** Le fichier `.env` est listé dans [`.gitignore`](file:///c:/Users/USER/Chatbot_for_clinic/.gitignore). Il ne sera **jamais** envoyé sur GitHub ou visible par les visiteurs.
+> 🔒 **Règle d'or :** Le fichier `.env` est listé dans [`.gitignore`](.gitignore). Il ne sera **jamais** envoyé sur GitHub ou visible par les visiteurs.
 
 ### Étape 2 : Lancer le projet
 Vous avez deux possibilités au choix :
@@ -119,6 +122,41 @@ La CLI lira automatiquement vos variables depuis le fichier `.env` et ouvrira le
 
 ---
 
+## 🚀 Déploiement sur Vercel
+
+1. Sur [vercel.com](https://vercel.com) : **Add New… → Project** → importez le dépôt GitHub.
+2. **Root Directory : `Chatbot_for_clinic`** (important : le site et le dossier `api/` sont dans ce sous-dossier). Framework Preset : **Other**. Laissez Build/Output vides (gérés par `vercel.json`).
+3. **Settings → Environment Variables** :
+   - `GEMINI_API_KEY` = votre clé `AIzaSy...` (cochez Production **et** Preview)
+   - `GEMINI_MODEL` (optionnel) = `gemini-2.5-flash` (si ce modèle est retiré, le code bascule tout seul sur `gemini-flash-latest`)
+4. **Redéployez** (Deployments → ⋯ → Redeploy) : une variable ajoutée après un déploiement n'est prise en compte qu'au déploiement suivant.
+5. **Vérifiez la clé** en ouvrant `https://VOTRE-SITE.vercel.app/api/chat` dans le navigateur :
+   - `"ok": true` → la clé est valide, le chatbot répond avec Gemini ;
+   - `"geminiKeyConfigured": false` → variable absente ou pas encore redéployée ;
+   - `"geminiKeyValid": false` → clé refusée par Google (copiée incomplète, révoquée…).
+   Ce test ne consomme aucun quota et n'affiche jamais la clé.
+
+### 🩺 Le chatbot ne répond pas ? (checklist)
+
+| Ce que vous voyez | Cause | Solution |
+|---|---|---|
+| `https://VOTRE-SITE.vercel.app/api/chat` → **404 NOT_FOUND** | Vercel sert un ancien déploiement, ou *Root Directory* ≠ `Chatbot_for_clinic` | Settings → General → Root Directory = `Chatbot_for_clinic`, puis Deployments → Redeploy le dernier commit de `main` |
+| `"geminiKeyConfigured": false` | `GEMINI_API_KEY` absente | Ajoutez-la (Production + Preview) puis **Redeploy** |
+| `"geminiKeyValid": false` | Clé refusée par Google | Créez une nouvelle clé sur [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey), remplacez la variable, Redeploy |
+| Le bot répond « beaucoup de demandes » | Quota gratuit Gemini dépassé (HTTP 429) | Attendre quelques minutes, ou activer la facturation sur le projet Google |
+
+> ⚠️ **Ne ré-uploadez pas d'anciens fichiers via « Add files via upload » sur GitHub** : cela écrase les correctifs (le frontend rappellerait `/.netlify/functions/...`, qui n'existe pas sur Vercel). Modifiez les fichiers directement ou faites un `git pull` avant de pousser.
+
+### 📬 Recevoir les rendez-vous
+
+Sans configuration, les demandes (formulaire + chatbot) n'apparaissent que dans les **logs** de la fonction. Ajoutez au moins une des options suivantes dans les variables d'environnement :
+- `APPOINTMENT_WEBHOOK_URL` : URL qui reçoit un POST JSON (Google Apps Script → Google Sheets, Zapier, Make…).
+- `RESEND_API_KEY` + `CLINIC_EMAIL` (+ `RESEND_FROM` avec votre domaine vérifié) : e-mail via [Resend](https://resend.com) (offre gratuite).
+
+Si un canal est configuré mais échoue, le patient est invité à appeler la clinique au lieu de recevoir une fausse confirmation.
+
+---
+
 ## 🚀 Déploiement Gratuit sur Netlify
 
 ### Étape 1 : Mettre votre code sur GitHub
@@ -136,7 +174,7 @@ La CLI lira automatiquement vos variables depuis le fichier `.env` et ouvrira le
 1. Connectez-vous sur [Netlify](https://app.netlify.com/).
 2. Cliquez sur **"Add new site"** > **"Import an existing project"** > **GitHub**.
 3. Choisissez votre dépôt `clinique-dentaire-sourire`.
-4. Netlify lit automatiquement votre fichier [`netlify.toml`](file:///c:/Users/USER/Chatbot_for_clinic/netlify.toml).
+4. Base directory : `Chatbot_for_clinic`. Netlify lit automatiquement [`netlify.toml`](netlify.toml).
 5. Cliquez sur **"Deploy site"**.
 
 ### Étape 3 : Ajouter votre clé Gemini dans Netlify
@@ -164,20 +202,20 @@ La CLI lira automatiquement vos variables depuis le fichier `.env` et ouvrira le
 ## ✏️ Personnaliser le Site
 
 1. **Modifier les textes et les traductions :**
-   - Éditez simplement [`js/translations.js`](file:///c:/Users/USER/Chatbot_for_clinic/js/translations.js) pour ajuster les phrases en Français, Anglais ou Arabe.
+   - Éditez simplement [`js/translations.js`](js/translations.js) pour ajuster les phrases en Français, Anglais ou Arabe.
 2. **Modifier les tarifs et coordonnées :**
-   - Modifiez les pages HTML ([`services.html`](file:///c:/Users/USER/Chatbot_for_clinic/services.html), [`contact.html`](file:///c:/Users/USER/Chatbot_for_clinic/contact.html)).
-   - Modifiez également la base de connaissances du prompt dans [`netlify/functions/chat.js`](file:///c:/Users/USER/Chatbot_for_clinic/netlify/functions/chat.js) à la section `CLINIC KNOWLEDGE BASE` pour que le bot donne les mêmes informations.
-3. **Recevoir les rendez-vous par e-mail :**
-   - Consultez [`netlify/functions/appointment.js`](file:///c:/Users/USER/Chatbot_for_clinic/netlify/functions/appointment.js) : des exemples commentés vous montrent comment connecter le service d'e-mail **Resend** ou **Google Sheets**.
+   - Modifiez les pages HTML ([`services.html`](services.html), [`contact.html`](contact.html)).
+   - Modifiez également la base de connaissances du prompt dans [`api/_lib/chat-core.js`](api/_lib/chat-core.js) à la section `CLINIC KNOWLEDGE BASE` pour que le bot donne les mêmes informations (Vercel et Netlify utilisent ce même fichier).
+3. **Recevoir les rendez-vous :** voir [Recevoir les rendez-vous](#-recevoir-les-rendez-vous) (webhook Google Sheets / Zapier ou e-mail Resend, sans aucune dépendance à installer).
 
 ---
 
 ## 🧪 Tests & Scénarios Validés
 
-Pour lancer la suite de tests automatisée à tout moment :
+Pour lancer les tests à tout moment (aucune clé nécessaire) :
 ```bash
-python test_suite.py
+python test_suite.py   # scénarios du mode local (horaires, urgence, hors-sujet, arabe, RDV JSON)
+node test-chatbot.js   # fonctions Vercel + Netlify (Gemini simulé : modèle retiré, quota 429, clé invalide, RDV…)
 ```
 
 Les 10 scénarios de vérification (horaires, urgence médicale SAMU 190, refus de poème/hors-sujet, langue arabe, extraction JSON de RDV, etc.) sont validés à 100%.

@@ -753,6 +753,11 @@ const translations = {
     en: "Close chat",
     ar: "إغلاق المحادثة"
   },
+  "chat.reset": {
+    fr: "Nouvelle conversation",
+    en: "New conversation",
+    ar: "محادثة جديدة"
+  },
   "chat.welcome_msg": {
     fr: "Bonjour ! 😊 Je suis l'assistant virtuel de la Clinique Dentaire Sourire à Tunis. Comment puis-je vous aider aujourd'hui ?",
     en: "Hello! 😊 I am the virtual receptionist for Sourire Dental Clinic in Tunis. How may I assist you today?",
