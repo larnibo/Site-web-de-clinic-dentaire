@@ -406,9 +406,7 @@
 
     addUserMessage(text);
 
-    // Clear input
-    const input = document.getElementById('chatInput');
-    if (input) input.value = '';
+
 
     // Show typing indicator
     setTyping(true);
