@@ -259,7 +259,7 @@
       { key: 'chat.qr_appointment', text: 'Prendre rendez-vous', action: 'appointment' },
       { key: 'chat.qr_services', text: 'Nos soins & tarifs', action: 'services' },
       { key: 'chat.qr_hours', text: 'Horaires & adresse', action: 'hours' },
-      { key: 'chat.qr_human', text: 'Parler à un humain', action: 'human' }
+      
     ];
 
     replies.forEach(item => {
